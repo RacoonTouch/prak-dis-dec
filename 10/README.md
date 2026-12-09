@@ -1,2 +1,2 @@
-Laporan Praktikum minggu ke-10
+## Data Terdistribusi
 
