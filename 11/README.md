@@ -29,12 +29,20 @@ Praktikum Modul 11 membahas pengenalan sistem terdesentralisasi, teknologi block
 
 ### 2.2 Memeriksa Lingkungan WSL
 
-Buka Ubuntu melalui Windows Terminal atau PowerShell.
+membuka Ubuntu melalui Windows Terminal atau PowerShell.
 
 Periksa versi Ubuntu:
 
 ```bash
 lsb_release -a
+```
+output :
+```
+No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 26.04.1 LTS
+Release:        26.04
+Codename:       resolute
 ```
 
 Periksa Python:
@@ -42,35 +50,27 @@ Periksa Python:
 ```bash
 python3 --version
 ```
-
-Jika Python belum tersedia, jalankan:
-
-```bash
+*catatan : jika belum ada Python maka instal terlebih dahulu
+```
 sudo apt update
 sudo apt install python3 -y
 ```
 
-Periksa kembali:
-
-```bash
-python3 --version
+output ;
+```
+Python 3.14.4
 ```
 
-**Hasil yang diharapkan:**
+Terminal menampilkan informasi distribusi Ubuntu dan versi Python yang terpasang. Blockchain sederhana ini tidak membutuhkan instalasi library Python tambahan karena menggunakan modul bawaan `hashlib` dan `time`.
 
-Terminal menampilkan informasi distribusi Ubuntu dan versi Python yang terpasang.
-
-Catatan: Praktikum blockchain sederhana ini tidak membutuhkan instalasi library Python tambahan karena menggunakan modul bawaan `hashlib` dan `time`.
-
-## 3. Tugas 1 – Pembuatan Hash SHA-256
+## 3. Pembuatan Hash SHA-256
 
 ### 3.1 Tujuan
 
 Memahami proses pembuatan hash dari suatu teks menggunakan algoritma SHA-256.
-
 Hash merupakan hasil pengolahan suatu data menggunakan algoritma tertentu sehingga menghasilkan rangkaian karakter yang memiliki panjang tertentu.
 
-### 3.2 Langkah Pengerjaan
+### 3.2 Tahap 
 
 Masuk ke direktori praktikum Modul 11.
 
