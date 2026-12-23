@@ -96,6 +96,10 @@ Menjalanakan Node 2 pada terminal VS code:
 
 **Pembahasan Tugas:**
 
+Program koneksi antar nodes menggunakan protokol TCP melalui modul socket dan threading agar dua komputer atau node dapat saling berkomunikasi secara langsung. Pada bagian pembukaan port, fungsi terima_pesan() membuat server socket, mengikatnya pada alamat IP 0.0.0.0 dan port lokal yang ditentukan, kemudian menjalankan listen() untuk menunggu koneksi dari node lain. Sementara itu, fungsi kirim_pesan() bertugas menghubungkan node ke alamat IP dan port tujuan menggunakan connect().
+
+Pada proses penerimaan pesan, fungsi accept() digunakan untuk menerima koneksi dari node lain. Setelah terhubung, program menjalankan recv() untuk membaca pesan yang dikirimkan oleh peer, kemudian menampilkannya pada terminal. Proses penerimaan ini berjalan menggunakan thread terpisah sehingga program tetap dapat menjalankan fungsi pengiriman pesan. Pada proses pengiriman, pengguna memasukkan pesan melalui terminal, kemudian pesan diubah menjadi format byte menggunakan encode() dan dikirimkan melalui sendall(). Dengan demikian, kedua node dapat berperan sebagai pengirim sekaligus penerima pesan tanpa memerlukan server pusat sebagai perantara.<br></br>
+
 
 ## 2. DHT (Distributed Hash Table)
 ```dht.py
@@ -178,7 +182,19 @@ if __name__ == "__main__":
 
 **Pembahasan Tugas :**
 
+Program DHT merupakan simulasi penyimpanan dan pencarian data dalam jaringan Peer-to-Peer yang terdiri dari tiga node, yaitu Node A, Node B, dan Node C. Setiap node memiliki identitas berupa ID yang diperoleh melalui fungsi hash SHA-1 dan dikonversi menjadi bilangan 8-bit. Nama file juga diproses menggunakan fungsi hash yang sama untuk menghasilkan Key ID. Selanjutnya, seluruh node diurutkan berdasarkan ID terkecil hingga terbesar untuk membentuk lingkaran DHT (DHT Ring). Ketika data disimpan, program menentukan node tujuan berdasarkan Key ID file sehingga setiap data ditempatkan pada node yang dianggap paling dekat berdasarkan aturan pencarian.
 
+Mekanisme pencarian data dilakukan dengan menghitung Key ID dari nama file yang dicari, kemudian membandingkannya dengan ID setiap node yang telah diurutkan. Program memilih node pertama yang memiliki ID lebih besar atau sama dengan Key ID. Jika tidak ditemukan node yang memenuhi kondisi tersebut, pencarian kembali diarahkan ke node pertama dalam lingkaran. Setelah node tujuan ditentukan, program memeriksa penyimpanan lokal node tersebut. Jika data tersedia, isi konten akan ditampilkan sebagai hasil pencarian berhasil, sedangkan jika tidak tersedia, program menampilkan pesan bahwa data tidak ditemukan. Mekanisme ini menunjukkan bagaimana DHT membantu menentukan lokasi penyimpanan dan pencarian data berdasarkan identitas hash.
+
+Algoritma pencarian DHT:
+1. Pengguna memasukkan nama file yang ingin dicari.
+2. Program menghitung Key ID menggunakan fungsi hash SHA-1.
+3. Program memeriksa daftar node yang telah diurutkan berdasarkan ID.
+4. Program memilih node pertama yang ID-nya lebih besar atau sama dengan Key ID.
+5. Jika tidak ditemukan, program memilih node pertama dalam lingkaran DHT.
+6. Program memeriksa apakah data tersedia pada penyimpanan lokal node tujuan.
+7. Jika ditemukan, isi data ditampilkan. Jika tidak, program menampilkan pesan bahwa data tidak ditemukan.
+<br></br>
 
 
 ## 3. Torrent
@@ -241,7 +257,9 @@ if __name__ == "__main__":
 
 **Pembahasan Tugas :**
 
+Program Torrent digunakan untuk membaca dan menganalisis metadata dari sebuah file berekstensi .torrent menggunakan pustaka bcoding. File tersebut dibaca dalam mode biner, kemudian didekode untuk memperoleh informasi seperti alamat tracker, nama file, ukuran file, dan ukuran setiap potongan (piece). Program juga menghitung Info Hash menggunakan algoritma SHA-1 terhadap data bagian info yang telah dikodekan kembali. Sementara itu, jumlah potongan diperoleh dengan membagi panjang data pieces dengan 20 karena setiap hash potongan SHA-1 memiliki panjang 20 byte. Berdasarkan hasil pengujian, program berhasil menampilkan metadata FreeBSD dengan ukuran file 556255232 byte, ukuran piece 262144 byte, Info Hash f9abad3a1b4956e7545d27e010af8faa416d0ae5, dan total 2122 potongan.
 
+Pada pengembangan program, dilakukan modifikasi agar nama file .torrent dapat dimasukkan sebagai parameter melalui terminal menggunakan pustaka argparse. Sebelumnya, nama file ditentukan secara langsung di dalam kode sehingga program hanya dapat membaca file yang telah ditetapkan. Setelah dimodifikasi, pengguna dapat menentukan file yang ingin dianalisis ketika menjalankan program tanpa perlu mengubah kode sumber. Pengujian menggunakan nama file yang benar menunjukkan bahwa metadata berhasil dibaca, sedangkan pengujian menggunakan tidak_ada.torrent menghasilkan pesan bahwa file tidak ditemukan. Hasil tersebut membuktikan bahwa program telah berhasil menerima parameter nama file serta menangani kondisi ketika file yang diminta tidak tersedia.
 
 
 
